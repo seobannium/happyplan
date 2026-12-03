@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>해피플랜 콜</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#f4f5f7;--card:#fff;--line:#eaecf0;--txt:#191c21;--sub:#808693;--faint:#b4b9c2;
+  --brand:#14161b;--gold:#d9ad4f;
+  --in:#12a06b;--in-bg:#e5f6ee;--out:#2f6fdb;--out-bg:#e8f0fc;--miss:#e0484a;--miss-bg:#fdeceb;
+  --sms:#8a5ad6;--sms-bg:#f1eafc;--warn:#e08a00;--warn-bg:#fff3de;--rej:#6b7280;--rej-bg:#eef0f3;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--txt);font-size:14px;letter-spacing:-.1px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+
+/* top */
+.top{background:var(--brand);color:#fff;position:sticky;top:0;z-index:20}
+.top .in{max-width:1080px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px}
+.logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#f3d27a,#b8862b);display:grid;place-items:center;font-style:normal;font-size:15px}
+.logo small{font-weight:500;color:#9aa0ab;font-size:12px;margin-left:2px}
+.sp{flex:1}
+.ibtn{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#cfd3da}
+.ibtn:hover{background:#ffffff14}
+.ibtn.spin svg{animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+main{max-width:1080px;margin:0 auto;padding:16px 18px 80px}
+
+/* phone status */
+.phones{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;flex:1;min-width:250px}
+.ph .av{width:38px;height:38px;border-radius:11px;background:#f1f2f5;display:grid;place-items:center;font-size:18px}
+.ph b{font-size:15px}
+.ph .meta{font-size:12px;color:var(--sub);margin-top:2px}
+.pill{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.ok{background:var(--in-bg);color:var(--in)}.pill.late{background:var(--warn-bg);color:var(--warn)}.pill.off{background:var(--miss-bg);color:var(--miss)}
+
+/* kpi */
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;transition:.15s}
+.k:hover{border-color:#d4d8de}
+.k.on{border-color:var(--txt);box-shadow:0 0 0 1px var(--txt) inset}
+.k small{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:12.5px;font-weight:500}
+.k small:before{content:"";width:8px;height:8px;border-radius:3px;background:var(--c)}
+.k b{display:block;font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.5px}
+.k span{font-size:12px;color:var(--faint);font-weight:500}
+
+/* toolbar */
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.seg{display:flex;background:#f2f3f6;border-radius:10px;padding:3px;gap:2px;overflow-x:auto;max-width:100%}
+.seg button{padding:7px 12px;border-radius:8px;font-size:13px;font-weight:600;color:#5c626d;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--txt);box-shadow:0 1px 3px #0000001a}
+.srch{flex:1;min-width:180px;display:flex;align-items:center;gap:7px;background:#f2f3f6;border-radius:10px;padding:0 11px}
+.srch input{border:0;background:none;font:inherit;padding:9px 0;width:100%;outline:none}
+.srch svg{flex:none;color:var(--faint)}
+
+/* list */
+.day{font-size:12.5px;font-weight:700;color:var(--sub);margin:18px 4px 8px;display:flex;justify-content:space-between}
+.day span{font-weight:500;color:var(--faint)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;gap:12px;padding:13px 16px;border-top:1px solid var(--line);align-items:flex-start}
+.row:first-child{border-top:0}
+.row.new{animation:hl 2.5s ease}
+@keyframes hl{from{background:#fff7e0}to{background:#fff}}
+.ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--b);color:var(--c)}
+.mid{flex:1;min-width:0}
+.l1{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.num{font-weight:700;font-size:15px}
+.nm{color:var(--sub);font-size:13px}
+.tg{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--b);color:var(--c)}
+.dev{font-size:11px;color:var(--faint);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+.l2{font-size:13px;color:var(--sub);margin-top:3px}
+.msg{font-size:13.5px;color:#3d424b;margin-top:6px;background:#f6f7f9;border-radius:10px;padding:9px 11px;white-space:pre-wrap;word-break:break-all;max-height:4.8em;overflow:hidden;cursor:pointer}
+.msg.open{max-height:none}
+.rt{text-align:right;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.time{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.acts{display:flex;gap:6px}
+.ab{height:32px;padding:0 11px;border-radius:9px;background:#f2f3f6;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;color:#3d424b}
+.ab:hover{background:#e8eaee}
+.ab.play{background:var(--txt);color:#fff}
+.ab.play:hover{background:#2d3139}
+.ab.dim{color:var(--faint);cursor:default;background:#f6f7f9}
+.player{margin-top:8px;display:flex;align-items:center;gap:10px;background:#f6f7f9;border-radius:10px;padding:8px 10px}
+.player audio{height:34px;flex:1;min-width:0}
+.player a{font-size:12px;color:var(--sub);white-space:nowrap}
+.empty{padding:56px 20px;text-align:center;color:var(--sub)}
+.empty b{display:block;font-size:15px;color:var(--txt);margin-bottom:4px}
+.more{display:block;margin:14px auto 0;padding:10px 18px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:600;color:#4b515b}
+.foot{margin-top:22px;font-size:12px;color:var(--faint);text-align:center;line-height:1.8}
+.foot a{color:var(--sub);text-decoration:underline}
+
+/* login */
+.login{max-width:360px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 24px;text-align:center}
+.login .logo{justify-content:center;color:var(--txt);margin-bottom:6px}
+.login p{color:var(--sub);font-size:13px;margin:0 0 18px}
+.login input{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;text-align:center;letter-spacing:.5px}
+.login button{width:100%;padding:12px;border-radius:10px;background:var(--txt);color:#fff;font-weight:700}
+.err{color:var(--miss);font-size:13px;min-height:18px;margin-top:8px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#191c21;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+
+@media(max-width:720px){
+  main{padding:12px 12px 70px}
+  .kpi{grid-template-columns:repeat(2,1fr);gap:8px}
+  .k{padding:12px 13px}.k b{font-size:22px}
+  .row{padding:12px 13px;gap:10px}
+  .ic{width:34px;height:34px;border-radius:10px}
+  .num{font-size:14.5px}
+  .tool{padding:8px}
+  .srch{order:-1;flex-basis:100%}
+  .hide-m{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+var KEY='hp_console_token';
+var token='';try{token=localStorage.getItem(KEY)||''}catch(e){}
+function lsSet(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}}
+
+var S={data:null,filter:'all',period:'7',q:'',limit:80,seen:{},firstLoad:true,loading:false,audio:{}};
+
+var ICON={
+  in:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2v6h6"/><path d="M22 2l-6 6"/><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+  out:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8V2h-6"/><path d="M16 8l6-6"/><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+  missed:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 1l-6 6"/><path d="M17 1l6 6"/><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+  sms:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  alert:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+  play:'<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>',
+  tel:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>'
+};
+var KIND={
+  in:{t:'받은 전화',c:'var(--in)',b:'var(--in-bg)',i:'in'},
+  out:{t:'건 전화',c:'var(--out)',b:'var(--out-bg)',i:'out'},
+  missed:{t:'부재중',c:'var(--miss)',b:'var(--miss-bg)',i:'missed'},
+  rejected:{t:'거절',c:'var(--rej)',b:'var(--rej-bg)',i:'missed'},
+  blocked:{t:'차단',c:'var(--rej)',b:'var(--rej-bg)',i:'missed'},
+  smsin:{t:'받은 문자',c:'var(--sms)',b:'var(--sms-bg)',i:'sms'},
+  smsout:{t:'보낸 문자',c:'var(--sms)',b:'var(--sms-bg)',i:'sms'},
+  alert:{t:'경고',c:'var(--warn)',b:'var(--warn-bg)',i:'alert'}
+};
+function kindOf(e){
+  if(e.type==='sms')return e.dir==='out'?'smsout':'smsin';
+  if(e.type==='alert')return 'alert';
+  return KIND[e.dir]?e.dir:'missed';
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function digits(s){return String(s||'').replace(/\D/g,'')}
+function fmtNum(n){
+  var d=digits(n);
+  if(/^01\d{8,9}$/.test(d))return d.length===11?d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7):d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
+  if(/^02\d{7,8}$/.test(d))return d.length===10?'02-'+d.slice(2,6)+'-'+d.slice(6):'02-'+d.slice(2,5)+'-'+d.slice(5);
+  if(/^0\d{9,10}$/.test(d))return d.length===11?d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7):d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
+  if(/^1\d{7}$/.test(d))return d.slice(0,4)+'-'+d.slice(4);
+  return n||'(번호 없음)';
+}
+function pad(n){return n<10?'0'+n:''+n}
+function hm(ts){var d=new Date(ts);var h=d.getHours();return (h<12?'오전 ':'오후 ')+((h%12)||12)+':'+pad(d.getMinutes())}
+function dayKey(ts){var d=new Date(ts);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function dayLabel(ts){
+  var d=new Date(ts),t=new Date();t.setHours(0,0,0,0);
+  var x=new Date(d);x.setHours(0,0,0,0);var diff=Math.round((t-x)/864e5);
+  var w='일월화수목금토'[d.getDay()];
+  if(diff===0)return '오늘';if(diff===1)return '어제';
+  return (d.getMonth()+1)+'월 '+d.getDate()+'일 ('+w+')';
+}
+function dur(s){s=Number(s)||0;if(!s)return '';var m=Math.floor(s/60),r=s%60;return m?(m+'분 '+(r?r+'초':'')).trim():r+'초'}
+function ago(ts){var s=Math.max(0,(Date.now()-ts)/1000);if(s<90)return '방금';if(s<3600)return Math.round(s/60)+'분 전';if(s<86400)return Math.round(s/3600)+'시간 전';return Math.round(s/86400)+'일 전'}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},1800)}
+
+/* 녹음 파일 ↔ 통화 매칭 (번호 + 시간) */
+function recTime(r){
+  var m=/(\d{6})_(\d{6})/.exec(r.name||'');
+  if(m){var a=m[1],b=m[2];return new Date(2000+ +a.slice(0,2),+a.slice(2,4)-1,+a.slice(4,6),+b.slice(0,2),+b.slice(2,4),+b.slice(4,6)).getTime()}
+  return Number(r.mtime)||0;
+}
+function matchRecs(events,recs){
+  var pool=recs.map(function(r){return{r:r,d:digits((/(\d[\d-]{7,})/.exec(r.name)||[])[1]),t:recTime(r),used:false}});
+  events.forEach(function(e){
+    if(e.type!=='call'||!(e.dur>0))return;
+    var d=digits(e.number),best=null,bd=1e15;
+    pool.forEach(function(p){
+      if(p.used||!p.d||p.d!==d)return;
+      var diff=Math.abs(p.t-e.ts);
+      if(diff<(e.dur*1000+10*60000)&&diff<bd){bd=diff;best=p}
+    });
+    if(best){best.used=true;e.rec=best.r}
+  });
+}
+
+function load(manual){
+  if(S.loading)return;S.loading=true;spin(true);
+  google.script.run.withSuccessHandler(function(d){
+    S.loading=false;spin(false);
+    if(!d||d.error){if(d&&d.error==='unauthorized'){lsSet('');token='';login('접속 암호가 맞지 않아요')}else toast('불러오기 실패');return}
+    d.events=d.events.filter(function(e){return e&&e.id});
+    matchRecs(d.events,d.recs||[]);
+    var fresh={};
+    if(!S.firstLoad)d.events.forEach(function(e){if(!S.seen[e.id])fresh[e.id]=1});
+    d.events.forEach(function(e){S.seen[e.id]=1});
+    S.fresh=fresh;S.firstLoad=false;S.data=d;
+    render();
+    var n=Object.keys(fresh).length;if(n)toast('새 기록 '+n+'건');else if(manual)toast('최신 상태예요');
+  }).withFailureHandler(function(){S.loading=false;spin(false);toast('연결 실패 · 잠시 후 다시')}).listData(token);
+}
+function spin(on){var b=document.getElementById('rf');if(b)b.classList.toggle('spin',on)}
+
+function login(err){
+  document.getElementById('app').innerHTML=
+   '<div class="login"><div class="logo"><i>🕵️</i>해피플랜 콜</div><p>통화·문자·녹음 기록 보기</p>'+
+   '<input id="tk" type="password" placeholder="접속 암호" autocomplete="current-password">'+
+   '<button id="go">들어가기</button><div class="err">'+esc(err||'')+'</div></div>';
+  var tk=document.getElementById('tk');tk.focus();
+  function go(){var v=tk.value.trim();if(!v)return;token=v;lsSet(v);shell();load()}
+  document.getElementById('go').onclick=go;tk.onkeydown=function(e){if(e.key==='Enter')go()};
+}
+
+function shell(){
+  document.getElementById('app').innerHTML=
+  '<div class="top"><div class="in"><div class="logo"><i>🕵️</i>해피플랜 콜<small class="hide-m">통화·문자 기록</small></div><div class="sp"></div>'+
+  '<button class="ibtn" id="rf" title="새로고침"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>'+
+  '<button class="ibtn" id="lo" title="로그아웃"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button></div></div>'+
+  '<main id="main"><div class="empty"><b>불러오는 중…</b></div></main>';
+  document.getElementById('rf').onclick=function(){load(true)};
+  document.getElementById('lo').onclick=function(){lsSet('');token='';login()};
+}
+
+function inPeriod(ts){
+  if(S.period==='all')return true;
+  var t=new Date();t.setHours(0,0,0,0);
+  var days=S.period==='today'?0:Number(S.period)-1;
+  return ts>=t.getTime()-days*864e5;
+}
+function match(e){
+  var k=kindOf(e);
+  if(S.filter==='in'&&k!=='in')return false;
+  if(S.filter==='out'&&k!=='out')return false;
+  if(S.filter==='missed'&&!(k==='missed'||k==='rejected'||k==='blocked'))return false;
+  if(S.filter==='sms'&&e.type!=='sms')return false;
+  if(S.filter==='alert'&&k!=='alert')return false;
+  if(S.filter==='rec'&&!e.rec)return false;
+  if(!inPeriod(e.ts))return false;
+  if(S.q){var q=S.q.toLowerCase(),qd=digits(S.q);
+    var hay=(e.name||'')+' '+(e.body||'')+' '+(e.number||'');
+    if(hay.toLowerCase().indexOf(q)<0&&!(qd&&digits(e.number).indexOf(qd)>=0))return false}
+  return true;
+}
+
+function render(){
+  var d=S.data;if(!d)return;
+  var ev=d.events;
+  /* 폰 상태 */
+  var st=d.statuses||{};var names=Object.keys(st);
+  var ph=names.map(function(n){
+    var s=st[n],gap=Date.now()-(s.received||0);
+    var cls=gap<20*60000?'ok':gap<90*60000?'late':'off';
+    var lbl=cls==='ok'?'연결됨':cls==='late'?'신호 늦음':'끊김';
+    return '<div class="ph"><div class="av">📱</div><div style="flex:1"><b>'+esc(n)+'</b>'+
+      '<div class="meta">배터리 '+esc(s.battery)+'% · '+esc(s.net||'')+' · 마지막 신호 '+ago(s.received)+(s.ver?' · v'+esc(s.ver):'')+'</div></div>'+
+      '<span class="pill '+cls+'">'+lbl+'</span></div>';
+  }).join('');
+  /* KPI (선택 기간 기준) */
+  var pe=ev.filter(function(e){return inPeriod(e.ts)});
+  var cnt={in:0,out:0,missed:0,sms:0,rec:0};
+  pe.forEach(function(e){var k=kindOf(e);
+    if(k==='in')cnt.in++;else if(k==='out')cnt.out++;else if(k==='missed'||k==='rejected'||k==='blocked')cnt.missed++;
+    if(e.type==='sms')cnt.sms++;if(e.rec)cnt.rec++});
+  var pl={today:'오늘','7':'최근 7일','30':'최근 30일',all:'전체'}[S.period];
+  function k(id,t,c,n){return '<button class="k'+(S.filter===id?' on':'')+'" data-f="'+id+'" style="--c:'+c+'"><small>'+t+'</small><b>'+n+'</b><span>'+pl+'</span></button>'}
+  var kpi='<div class="kpi">'+k('in','받은 전화','var(--in)',cnt.in)+k('out','건 전화','var(--out)',cnt.out)+k('missed','부재중','var(--miss)',cnt.missed)+k('sms','문자','var(--sms)',cnt.sms)+'</div>';
+  /* 툴바 */
+  function sb(group,id,t){var on=(group==='f'?S.filter:S.period)===id;return '<button class="'+(on?'on':'')+'" data-'+group+'="'+id+'">'+t+'</button>'}
+  var tool='<div class="tool"><div class="seg">'+sb('f','all','전체')+sb('f','in','받은')+sb('f','out','건')+sb('f','missed','부재중')+sb('f','sms','문자')+sb('f','rec','녹음')+sb('f','alert','경고')+'</div>'+
+    '<div class="seg">'+sb('p','today','오늘')+sb('p','7','7일')+sb('p','30','30일')+sb('p','all','전체')+'</div>'+
+    '<label class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="번호·이름·문자 내용 검색" value="'+esc(S.q)+'"></label></div>';
+  /* 목록 */
+  var rows=ev.filter(match);var total=rows.length;rows=rows.slice(0,S.limit);
+  var multi=names.length>1||ev.some(function(e){return e.dev&&e.dev!==(ev[0]||{}).dev});
+  var html='',cur='',buf='',cntDay=0;
+  function flush(){if(buf){html+='<div class="day">'+cur+'<span>'+cntDay+'건</span></div><div class="list">'+buf+'</div>'}buf='';cntDay=0}
+  rows.forEach(function(e){
+    var lab=dayLabel(e.ts);if(lab!==cur){flush();cur=lab}cntDay++;
+    var kd=kindOf(e),K=KIND[kd];
+    var l2=[];
+    if(e.type==='alert'&&digits(e.number))l2.push(fmtNum(e.number)+(e.dur?' · 통화 '+dur(e.dur):''));
+    if(e.type==='call'){if(e.dur>0)l2.push('통화 '+dur(e.dur));else if(kd==='out')l2.push('연결 안 됨');else if(kd==='missed')l2.push('받지 못함')}
+    var nm=e.name?'<span class="nm">'+esc(e.name)+'</span>':'';
+    var dev=multi&&e.dev?'<span class="dev">'+esc(e.dev)+'</span>':'';
+    var body='';
+    if(e.type==='sms'||e.type==='alert')body='<div class="msg" data-msg="1">'+esc(e.body||'(내용 없음)')+'</div>';
+    var acts='';
+    if(e.type==='call'){
+      acts+=e.rec?'<button class="ab play" data-rec="'+esc(e.rec.fileId)+'" data-id="'+esc(e.id)+'">'+ICON.play+' 녹음</button>':(e.dur>0?'<span class="ab dim hide-m">녹음 없음</span>':'');
+    }
+    if(e.type!=='alert'&&digits(e.number))acts+='<a class="ab" href="tel:'+digits(e.number)+'">'+ICON.tel+'<span class="hide-m">전화</span></a>';
+    buf+='<div class="row'+(S.fresh&&S.fresh[e.id]?' new':'')+'" id="r_'+esc(e.id)+'">'+
+      '<div class="ic" style="--c:'+K.c+';--b:'+K.b+'">'+ICON[K.i]+'</div>'+
+      '<div class="mid"><div class="l1"><span class="num">'+(e.type==='alert'?'녹음 꺼짐 의심':fmtNum(e.number))+'</span>'+nm+'<span class="tg" style="--c:'+K.c+';--b:'+K.b+'">'+K.t+'</span>'+dev+'</div>'+
+      (l2.length?'<div class="l2">'+l2.join(' · ')+'</div>':'')+body+'<div class="pw" id="p_'+esc(e.id)+'"></div></div>'+
+      '<div class="rt"><span class="time">'+hm(e.ts)+'</span><div class="acts">'+acts+'</div></div></div>';
+  });
+  flush();
+  if(!total)html='<div class="list"><div class="empty"><b>기록이 없어요</b>기간이나 필터를 바꿔보세요</div></div>';
+  if(total>S.limit)html+='<button class="more" id="more">더 보기 ('+(total-S.limit)+'건 더)</button>';
+  var foot='<div class="foot">1분마다 자동으로 새로고침돼요 · 마지막 확인 '+hm(d.now)+'<br><a href="'+esc(d.sheetUrl)+'" target="_blank">구글 시트로 보기</a> · <a href="'+esc(d.folderUrl)+'" target="_blank">녹음 폴더</a></div>';
+
+  var keep=document.activeElement&&document.activeElement.id==='q';var pos=keep?document.activeElement.selectionStart:0;
+  document.getElementById('main').innerHTML=(ph?'<div class="phones">'+ph+'</div>':'')+kpi+tool+html+foot;
+  bind();
+  if(keep){var q=document.getElementById('q');q.focus();try{q.setSelectionRange(pos,pos)}catch(e){}}
+  /* 재생 중이던 플레이어 복원 */
+  Object.keys(S.audio).forEach(function(id){var p=document.getElementById('p_'+id);if(p&&S.audio[id].el){p.appendChild(S.audio[id].el)}});
+}
+
+function bind(){
+  var m=document.getElementById('main');
+  m.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){S.filter=S.filter===b.dataset.f&&b.classList.contains('k')?'all':b.dataset.f;S.limit=80;render()}});
+  m.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){S.period=b.dataset.p;S.limit=80;render()}});
+  var q=document.getElementById('q');var h;q.oninput=function(){clearTimeout(h);h=setTimeout(function(){S.q=q.value.trim();S.limit=80;render()},250)};
+  var mo=document.getElementById('more');if(mo)mo.onclick=function(){S.limit+=120;render()};
+  m.querySelectorAll('[data-msg]').forEach(function(x){x.onclick=function(){x.classList.toggle('open')}});
+  m.querySelectorAll('[data-rec]').forEach(function(b){b.onclick=function(){play(b.dataset.rec,b.dataset.id,b)}});
+}
+
+function play(fileId,id,btn){
+  var box=document.getElementById('p_'+id);
+  if(S.audio[id]){var a=S.audio[id];if(a.el.parentNode){a.el.remove();delete S.audio[id];return}}
+  btn.innerHTML='불러오는 중…';
+  google.script.run.withSuccessHandler(function(r){
+    btn.innerHTML=ICON.play+' 녹음';
+    if(!r||r.error){toast('녹음을 불러오지 못했어요');return}
+    var bin=atob(r.data),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([u],{type:r.mime||'audio/mp4'}));
+    var el=document.createElement('div');el.className='player';
+    el.innerHTML='<audio controls autoplay src="'+url+'"></audio><a href="'+url+'" download="통화녹음_'+id+'.m4a">저장</a>';
+    S.audio[id]={el:el};
+    var b2=document.getElementById('p_'+id)||box;b2.appendChild(el);
+  }).withFailureHandler(function(){btn.innerHTML=ICON.play+' 녹음';toast('녹음을 불러오지 못했어요')}).getAudio(token,fileId);
+}
+
+if(token){shell();load()}else login();
+setInterval(function(){if(token&&!document.hidden&&!Object.keys(S.audio).length)load()},60000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&token)load()});
+</script>
+</body>
+</html>
